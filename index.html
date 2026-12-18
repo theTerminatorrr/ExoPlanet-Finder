@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Exoplanet Finder — Detect Worlds in Starlight</title>
-  <meta name="description" content="A 1D CNN that finds exoplanet transits in NASA Kepler light curves. Precision over accuracy." />
+  <meta name="description"
+    content="A 1D CNN that finds exoplanet transits in NASA Kepler light curves. Precision over accuracy." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       /* Navy Mirage (dark) */
@@ -41,9 +45,15 @@
       --shadow: rgba(45, 60, 60, 0.08);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: 'Inter', system-ui, sans-serif;
@@ -92,7 +102,9 @@
       transition: color 0.2s;
     }
 
-    .nav-links a:hover { color: var(--planet); }
+    .nav-links a:hover {
+      color: var(--planet);
+    }
 
     .theme-btn {
       background: var(--surface2);
@@ -413,17 +425,31 @@
       text-decoration: none;
     }
 
-    footer a:hover { text-decoration: underline; }
+    footer a:hover {
+      text-decoration: underline;
+    }
 
     /* ── Mobile nav ── */
     @media (max-width: 640px) {
-      nav { padding: 0.85rem 1.1rem; }
-      .nav-links a:not(.theme-btn) { display: none; }
-      .hero { padding: 3rem 1.25rem 2.5rem; }
-      section { padding: 0 1.25rem 3rem; }
+      nav {
+        padding: 0.85rem 1.1rem;
+      }
+
+      .nav-links a:not(.theme-btn) {
+        display: none;
+      }
+
+      .hero {
+        padding: 3rem 1.25rem 2.5rem;
+      }
+
+      section {
+        padding: 0 1.25rem 3rem;
+      }
     }
   </style>
 </head>
+
 <body>
   <nav>
     <a class="logo" href="#">Exoplanet Finder</a>
@@ -446,7 +472,8 @@
     </p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#pipeline">How it works</a>
-      <a class="btn btn-ghost" href="https://www.kaggle.com/datasets/keplersmachines/kepler-labelled-time-series-data" target="_blank" rel="noopener">Dataset on Kaggle</a>
+      <a class="btn btn-ghost" href="https://www.kaggle.com/datasets/keplersmachines/kepler-labelled-time-series-data"
+        target="_blank" rel="noopener">Dataset on Kaggle</a>
     </div>
   </header>
 
@@ -490,17 +517,20 @@
       <div class="feature">
         <div class="feature-icon">🔭</div>
         <h3>Transit method</h3>
-        <p>When a planet passes in front of its star, brightness dips by a fraction of a percent. Kepler recorded these curves for hundreds of thousands of stars.</p>
+        <p>When a planet passes in front of its star, brightness dips by a fraction of a percent. Kepler recorded these
+          curves for hundreds of thousands of stars.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">📉</div>
         <h3>Rare events</h3>
-        <p>A classifier that always says “no planet” scores &gt;99% accuracy and finds nothing. We optimise for precision and recall instead.</p>
+        <p>A classifier that always says “no planet” scores &gt;99% accuracy and finds nothing. We optimise for
+          precision and recall instead.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">🧠</div>
         <h3>1D CNN</h3>
-        <p>A convolutional network reads the entire light curve and learns the repeating U-shaped transit pattern — inspired by Google’s AstroNet.</p>
+        <p>A convolutional network reads the entire light curve and learns the repeating U-shaped transit pattern —
+          inspired by Google’s AstroNet.</p>
       </div>
     </div>
   </section>
@@ -556,21 +586,26 @@
         <h3>Kaggle dataset</h3>
         <p>Kepler labelled time-series — flux for thousands of stars, each tagged planet or not.</p>
         <p style="margin-top:0.75rem">
-          <a class="btn btn-ghost" href="https://www.kaggle.com/datasets/keplersmachines/kepler-labelled-time-series-data" target="_blank" rel="noopener">Open dataset →</a>
+          <a class="btn btn-ghost"
+            href="https://www.kaggle.com/datasets/keplersmachines/kepler-labelled-time-series-data" target="_blank"
+            rel="noopener">Open dataset →</a>
         </p>
       </div>
       <div class="feature">
         <h3>AstroNet (Google)</h3>
         <p>The deep-learning approach that helped confirm Kepler-90i, the eighth planet of its system.</p>
         <p style="margin-top:0.75rem">
-          <a class="btn btn-ghost" href="https://github.com/google-research/exoplanet-ml" target="_blank" rel="noopener">GitHub repo →</a>
+          <a class="btn btn-ghost" href="https://github.com/google-research/exoplanet-ml" target="_blank"
+            rel="noopener">GitHub repo →</a>
         </p>
       </div>
       <div class="feature">
         <h3>Paper</h3>
-        <p>Shallue &amp; Vanderburg (2018). Identifying Exoplanets with Deep Learning. <em>The Astronomical Journal</em>.</p>
+        <p>Shallue &amp; Vanderburg (2018). Identifying Exoplanets with Deep Learning. <em>The Astronomical
+            Journal</em>.</p>
         <p style="margin-top:0.75rem">
-          <a class="btn btn-ghost" href="https://iopscience.iop.org/article/10.3847/1538-3881/aa9e09" target="_blank" rel="noopener">Read paper →</a>
+          <a class="btn btn-ghost" href="https://iopscience.iop.org/article/10.3847/1538-3881/aa9e09" target="_blank"
+            rel="noopener">Read paper →</a>
         </p>
       </div>
     </div>
@@ -665,4 +700,5 @@
     drawCurve();
   </script>
 </body>
+
 </html>
