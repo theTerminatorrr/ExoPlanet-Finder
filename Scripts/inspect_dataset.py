@@ -50,7 +50,14 @@ def load_split(path: Path) -> pd.DataFrame:
         raise FileNotFoundError(
             f"{path} not found. Download the Kaggle dataset "
             "'keplersmachines/kepler-labelled-time-series-data' and place "
-            "exoTrain.csv / exoTest.csv in data/raw/."
+            "exoTrain.csv / exoTest.csv in Data/Raw/. See README.md."
+        )
+    with path.open("rb") as handle:
+        header = handle.read(200)
+    if header.startswith(b"version https://git-lfs.github.com/spec/v1"):
+        raise RuntimeError(
+            f"{path} is a Git LFS pointer, not the dataset. Run git lfs install "
+            "and git lfs pull, then verify the expected file size and SHA-256."
         )
     df = pd.read_csv(path)
     if df.columns[0] != LABEL_COL:
