@@ -1,0 +1,37 @@
+project:
+  name: "Exoplanet Finder"
+  random_seed: 42
+  python_recommended: "3.10-3.11"
+
+paths:
+  raw_data: "Data/Raw"
+  processed_data: "Data/Processed"
+  evaluation_reports: "Reports/Evaluation"
+  figures: "Reports/Figures"
+  models: "models"
+
+data:
+  train_file: "exoTrain.csv"
+  test_file: "exoTest.csv"
+  label_column: "LABEL"
+  expected_labels: [1, 2]
+  expected_flux_columns: 3197
+  expected_train_bytes: 262223348
+  expected_test_bytes: 28907068
+  expected_train_sha256: "6f04167636d2fcdce44af6fd5cbef359d8af033ce8457d8c8e917fdb822e044c"
+  expected_test_sha256: "0b9f9aabcaf4058fd38d99431e61e29eeb031d5073c3b74f6139a917356bd163"
+  immutable_raw_data: true
+
+validation:
+  primary: "StratifiedGroupKFold"
+  n_splits: 5
+  n_repeats: 5
+  group_similarity_threshold: 0.9
+  sensitivity_analysis: "StratifiedKFold"
+  keep_official_test_untouched: true
+
+scientific_guardrails:
+  label_1_name: "no confirmed planet in this dataset"
+  label_2_name: "confirmed-host star"
+  model_score_is_planet_probability: false
+  synthetic_injection_is_real_detection: false
