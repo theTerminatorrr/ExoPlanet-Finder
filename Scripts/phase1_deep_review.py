@@ -315,16 +315,16 @@ def injection_figure(agg, path):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--data-dir", type=Path, default=ROOT / "Data" / "Raw")
     ap.add_argument("--report-dir", type=Path, default=ROOT / "Reports"); a = ap.parse_args()
-    (a.report_dir / "evaluation").mkdir(parents=True, exist_ok=True); (a.report_dir / "figures").mkdir(parents=True, exist_ok=True)
+    (a.report_dir / "Evaluation").mkdir(parents=True, exist_ok=True); (a.report_dir / "Figures").mkdir(parents=True, exist_ok=True)
     ytr, Xtr = load(a.data_dir / "exoTrain.csv"); yte, Xte = load(a.data_dir / "exoTest.csv")
     rztr, _, _ = robust_scale(Xtr); rzte, _, _ = robust_scale(Xte)
     rep = {"A_uncertainty": uncertainty_tables()}
     prof = outlier_profile(Xtr, rztr)
     rep["B_outliers_train"], heavy, cat = summarize_outliers(ytr, Xtr, prof)
-    rep["B_gallery_rows"] = outlier_figure(Xtr, rztr, ytr, prof, heavy, cat, a.report_dir / "figures" / "p1_outlier_gallery.png")
+    rep["B_gallery_rows"] = outlier_figure(Xtr, rztr, ytr, prof, heavy, cat, a.report_dir / "Figures" / "p1_outlier_gallery.png")
     rtr, rte = representations(rztr), representations(rzte)
     rep["C_similarity"] = similarity(ytr, yte, rtr, rte)
-    similarity_figure(rztr, ytr, rtr, rep["C_similarity"], a.report_dir / "figures" / "p1_similarity.png")
+    similarity_figure(rztr, ytr, rtr, rep["C_similarity"], a.report_dir / "Figures" / "p1_similarity.png")
     rep["D_ordering"] = {"train": ordering_demo(ytr), "test": ordering_demo(yte)}
     _, ftr = single_feature_aucs(ytr, Xtr, rztr, prof)
     _, fte = single_feature_aucs(yte, Xte, rzte, outlier_profile(Xte, rzte))
@@ -334,8 +334,8 @@ def main():
     rep["G_std_over_robust_scale_train"] = {"all": q(ratio, (1, 5, 25, 50, 75, 95, 99)), "class2": q(ratio[ytr == 2], (5, 25, 50, 75, 95))}
     agg = injection_test(Xtr, ytr)
     rep["E_injection"] = agg.round(3).to_dict(orient="records")
-    injection_figure(agg, a.report_dir / "figures" / "p1_injection.png")
-    (a.report_dir / "evaluation" / "phase1_deep_review.json").write_text(json.dumps(rep, indent=2, default=str))
+    injection_figure(agg, a.report_dir / "Figures" / "p1_injection.png")
+    (a.report_dir / "Evaluation" / "phase1_deep_review.json").write_text(json.dumps(rep, indent=2, default=str))
     print(json.dumps({k: v for k, v in rep.items() if k != "E_injection"}, indent=1, default=str))
     piv = agg[agg.depth.isin([3, 6])].pivot_table(index=["group", "depth", "width"], columns="method", values="retention_vs_injected")
     print("\nE. retention (processed depth / injected depth), medians:\n", piv.round(2).to_string())
