@@ -41,7 +41,17 @@ SCALE_K = 1.4826  # MAD -> sigma-equivalent for Gaussian noise
 
 
 def load(path: Path):
+    if not path.exists():
+        raise FileNotFoundError(f"Missing {path}. Place the Kaggle CSV in Data/Raw/; see README.md.")
+    with path.open("rb") as handle:
+        header = handle.read(200)
+    if header.startswith(b"version https://git-lfs.github.com/spec/v1"):
+        raise RuntimeError(f"{path} is a Git LFS pointer, not the dataset. Run git lfs install and git lfs pull.")
     df = pd.read_csv(path)
+    if "LABEL" not in df.columns:
+        raise ValueError(f"{path.name}: missing LABEL column")
+    if not set(df["LABEL"].unique()) <= {1, 2}:
+        raise ValueError(f"{path.name}: unexpected label values")
     return df["LABEL"].to_numpy(), df.drop(columns="LABEL").to_numpy(float)
 
 
