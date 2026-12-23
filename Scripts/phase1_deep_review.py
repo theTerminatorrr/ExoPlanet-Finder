@@ -303,8 +303,8 @@ def injection_figure(agg, path):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--data-dir", type=Path, default=ROOT / "data" / "raw")
-    ap.add_argument("--report-dir", type=Path, default=ROOT / "reports"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--data-dir", type=Path, default=ROOT / "Data" / "Raw")
+    ap.add_argument("--report-dir", type=Path, default=ROOT / "Reports"); a = ap.parse_args()
     (a.report_dir / "evaluation").mkdir(parents=True, exist_ok=True); (a.report_dir / "figures").mkdir(parents=True, exist_ok=True)
     ytr, Xtr = load(a.data_dir / "exoTrain.csv"); yte, Xte = load(a.data_dir / "exoTest.csv")
     rztr, _, _ = robust_scale(Xtr); rzte, _, _ = robust_scale(Xte)
