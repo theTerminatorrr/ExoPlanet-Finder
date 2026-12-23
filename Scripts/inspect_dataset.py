@@ -164,9 +164,9 @@ def near_duplicate_check(df: pd.DataFrame, n_draws: int = 20) -> Dict:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "data" / "raw")
+    parser.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "Data" / "Raw")
     parser.add_argument(
-        "--out", type=Path, default=PROJECT_ROOT / "reports" / "evaluation" / "phase1_inspection.json"
+        "--out", type=Path, default=PROJECT_ROOT / "Reports" / "Evaluation" / "phase1_inspection.json"
     )
     args = parser.parse_args(argv)
 
