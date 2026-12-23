@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
+# Normalize text files
 * text=auto
+
+# Large raw dataset files must be stored using Git LFS.
+Data/Raw/*.csv filter=lfs diff=lfs merge=lfs -text

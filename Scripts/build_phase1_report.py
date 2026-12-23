@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-EV = ROOT / "reports" / "evaluation"
+EV = ROOT / "Reports" / "Evaluation"
 
 
 def P(p):
@@ -31,7 +31,7 @@ def table(headers, rows):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=ROOT / "reports" / "phase1_final_review.md")
+    ap.add_argument("--out", type=Path, default=ROOT / "Reports" / "Figures" / "phase1_final_review.md")
     a = ap.parse_args()
     ins = json.load(open(EV / "phase1_inspection.json"))
     dr = json.load(open(EV / "phase1_deep_review.json"))

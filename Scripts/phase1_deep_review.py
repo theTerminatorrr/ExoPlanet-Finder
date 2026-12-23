@@ -41,7 +41,17 @@ SCALE_K = 1.4826  # MAD -> sigma-equivalent for Gaussian noise
 
 
 def load(path: Path):
+    if not path.exists():
+        raise FileNotFoundError(f"Missing {path}. Place the Kaggle CSV in Data/Raw/; see README.md.")
+    with path.open("rb") as handle:
+        header = handle.read(200)
+    if header.startswith(b"version https://git-lfs.github.com/spec/v1"):
+        raise RuntimeError(f"{path} is a Git LFS pointer, not the dataset. Run git lfs install and git lfs pull.")
     df = pd.read_csv(path)
+    if "LABEL" not in df.columns:
+        raise ValueError(f"{path.name}: missing LABEL column")
+    if not set(df["LABEL"].unique()) <= {1, 2}:
+        raise ValueError(f"{path.name}: unexpected label values")
     return df["LABEL"].to_numpy(), df.drop(columns="LABEL").to_numpy(float)
 
 
@@ -303,8 +313,8 @@ def injection_figure(agg, path):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--data-dir", type=Path, default=ROOT / "data" / "raw")
-    ap.add_argument("--report-dir", type=Path, default=ROOT / "reports"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--data-dir", type=Path, default=ROOT / "Data" / "Raw")
+    ap.add_argument("--report-dir", type=Path, default=ROOT / "Reports"); a = ap.parse_args()
     (a.report_dir / "evaluation").mkdir(parents=True, exist_ok=True); (a.report_dir / "figures").mkdir(parents=True, exist_ok=True)
     ytr, Xtr = load(a.data_dir / "exoTrain.csv"); yte, Xte = load(a.data_dir / "exoTest.csv")
     rztr, _, _ = robust_scale(Xtr); rzte, _, _ = robust_scale(Xte)
