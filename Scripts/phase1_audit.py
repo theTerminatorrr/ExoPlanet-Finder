@@ -414,7 +414,7 @@ def main():
     ap.add_argument("--data-dir", type=Path, default=ROOT / "Data" / "Raw")
     ap.add_argument("--report-dir", type=Path, default=ROOT / "Reports")
     a = ap.parse_args()
-    (a.report_dir / "evaluation").mkdir(parents=True, exist_ok=True)
+    (a.report_dir / "Evaluation").mkdir(parents=True, exist_ok=True)
     rep = {"A_integrity_hashes_match_phase1": integrity(a.data_dir)}
     ytr, Xtr = dr.load(a.data_dir / "exoTrain.csv")
     yte, Xte = dr.load(a.data_dir / "exoTest.csv")
@@ -434,7 +434,7 @@ def main():
     rep["F_degenerate_MAD_fallback_events_by_method"] = degen
     rep["F_injection"] = agg.round(3).to_dict(orient="records")
     rep["F_trend_burden_median_lowfreq_frac"] = tb.round(3).to_dict(orient="records")
-    (a.report_dir / "evaluation" / "phase1_audit.json").write_text(json.dumps(rep, indent=2, default=str))
+    (a.report_dir / "Evaluation" / "phase1_audit.json").write_text(json.dumps(rep, indent=2, default=str))
     print(json.dumps({k: v for k, v in rep.items() if not k.startswith("F_")}, indent=1, default=str))
 
 
