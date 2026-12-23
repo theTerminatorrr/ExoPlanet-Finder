@@ -411,8 +411,8 @@ def extras(Xte, ytr, rztr):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data-dir", type=Path, default=ROOT / "data" / "raw")
-    ap.add_argument("--report-dir", type=Path, default=ROOT / "reports")
+    ap.add_argument("--data-dir", type=Path, default=ROOT / "Data" / "Raw")
+    ap.add_argument("--report-dir", type=Path, default=ROOT / "Reports")
     a = ap.parse_args()
     (a.report_dir / "evaluation").mkdir(parents=True, exist_ok=True)
     rep = {"A_integrity_hashes_match_phase1": integrity(a.data_dir)}
