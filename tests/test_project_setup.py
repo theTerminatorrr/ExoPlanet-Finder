@@ -46,3 +46,5 @@ def test_lfs_pointer_is_not_mistaken_for_dataset(tmp_path):
     pointer.write_text('version https://git-lfs.github.com/spec/v1\\noid sha256:' + 'a' * 64 + '\\nsize 262223348\\n')
     assert pointer.read_text().startswith('version https://git-lfs.github.com/spec/v1')
     assert pointer.stat().st_size < 1024
+    with pytest.raises(RuntimeError, match='Git LFS pointer'):
+        inspect_dataset.load_split(pointer)
