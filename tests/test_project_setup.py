@@ -27,7 +27,7 @@ def test_load_split_accepts_expected_schema(tmp_path):
 @pytest.mark.parametrize('labels', [[0, 1], [1, 3], [2, 4]])
 def test_load_split_rejects_unexpected_labels(tmp_path, labels):
     path = tmp_path / 'bad.csv'
-    pd.DataFrame({'LABEL': labels, 'FLUX.1': [0.1, 0.2, 0.3]}).to_csv(path, index=False)
+    pd.DataFrame({'LABEL': labels, 'FLUX.1': [0.1] * len(labels)}).to_csv(path, index=False)
     with pytest.raises(ValueError, match='unexpected label'):
         inspect_dataset.load_split(path)
 

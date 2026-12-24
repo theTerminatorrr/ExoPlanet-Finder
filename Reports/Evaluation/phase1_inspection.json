@@ -75,7 +75,7 @@
           "n": 37,
           "row_std_median": 155.65995673466477,
           "row_mad_median": 61.11,
-          "robust_z_skew_median": 0.0005912758812978802,
+          "robust_z_skew_median": 0.0005912758812978854,
           "robust_z_row_min_quantiles": {
             "1": -52.20143452800988,
             "5": -35.711791997385944,
@@ -190,11 +190,11 @@
     "n_positives": 37,
     "n_draws": 20,
     "pearson": {
-      "max_corr_among_positives": 0.9743249414405931,
+      "max_corr_among_positives": 0.9743249414405935,
       "max_corr_equal_size_negative_subsets": {
-        "min": 0.306043470773042,
-        "median": 0.5633216474064057,
-        "max": 0.8001052526476137
+        "min": 0.30604347077304195,
+        "median": 0.563321647406406,
+        "max": 0.8001052526476136
       }
     },
     "spearman": {
