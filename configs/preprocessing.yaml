@@ -1,0 +1,7 @@
+# Phase 3 settings. Dataset paths, sizes and hashes are read from ../config.yaml.
+experiment:
+  work_package: "WP3.1"
+  output_root: "Reports/Phase3/WP3.1"
+quality:              # flags for review only; nothing is removed or changed
+  extreme_robust_z: 5.0
+  long_flat_run: 10   # consecutive identical flux values
