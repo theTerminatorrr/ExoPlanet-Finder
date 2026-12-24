@@ -1,0 +1,11 @@
+issue,count,proposed_decision
+NaN or infinite values,0,No imputation needed
+Duplicate flux groups,0,No action
+Conflicting-label duplicates,0,No action
+Constant feature columns,0,No action
+Constant curves,0,No action
+Zero-MAD curves,0,Keep guard anyway
+Median <= 0,5075,Do not divide flux by the median
+Long flat runs,0,No action
+Upward extremes,4343,Flag; compare treatments in WP3.3
+Downward extremes,2536,Keep: may be transits
