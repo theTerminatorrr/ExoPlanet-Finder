@@ -1,0 +1,67 @@
+{
+  "experiment_id": "WP33-20261225T024158828109Z",
+  "utc_time": "2026-12-25T02:41:58.828109+00:00",
+  "git_commit": "b5f9ab7ddb0fbb5c9b34bd68ba0cdbb1fa14b5e8",
+  "uncommitted_changes": true,
+  "random_seed": 42,
+  "sha256": {
+    "train": "6f04167636d2fcdce44af6fd5cbef359d8af033ce8457d8c8e917fdb822e044c"
+  },
+  "config": {
+    "output_root": "Reports/Phase3/WP3.3",
+    "seed": 42,
+    "depths_in_noise": [
+      3,
+      6,
+      12
+    ],
+    "single_widths": [
+      5,
+      20,
+      100
+    ],
+    "periodic_widths": [
+      5,
+      20
+    ],
+    "spike_in_noise": 50,
+    "min_median_retention": 0.9
+  },
+  "environment": {
+    "python": "3.11.9",
+    "os": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.5"
+  },
+  "runtime_seconds": 31.6,
+  "shortlist": {
+    "mean_center": {
+      "worst_median_retention": 1.0,
+      "passes": true
+    },
+    "median_center": {
+      "worst_median_retention": 1.0,
+      "passes": true
+    },
+    "minmax": {
+      "worst_median_retention": 0.8348,
+      "passes": false
+    },
+    "robust": {
+      "worst_median_retention": 0.9416,
+      "passes": true
+    },
+    "zscore": {
+      "worst_median_retention": 0.7721,
+      "passes": false
+    }
+  },
+  "relative_flux": {
+    "status": "not applicable",
+    "curves_with_median_le_zero": 5075
+  }
+}
