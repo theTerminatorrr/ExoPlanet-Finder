@@ -1,0 +1,53 @@
+{
+  "experiment_id": "WP31-20261224T134230112880Z",
+  "utc_time": "2026-12-24T13:42:30.112880+00:00",
+  "git_commit": "2227f2520b4e2069177ffc64ebc7996f82d7327d",
+  "uncommitted_changes": true,
+  "random_seed": "not used (deterministic computation)",
+  "sha256": {
+    "train": "6f04167636d2fcdce44af6fd5cbef359d8af033ce8457d8c8e917fdb822e044c",
+    "test": "0b9f9aabcaf4058fd38d99431e61e29eeb031d5073c3b74f6139a917356bd163"
+  },
+  "config": {
+    "experiment": {
+      "work_package": "WP3.1",
+      "output_root": "Reports/Phase3/WP3.1"
+    },
+    "quality": {
+      "extreme_robust_z": 5.0,
+      "long_flat_run": 10
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "os": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.5"
+  },
+  "runtime_seconds": 21.7,
+  "summary": {
+    "n_samples": 5087,
+    "n_flux_columns": 3197,
+    "label_counts": {
+      "1": 5050,
+      "2": 37
+    },
+    "nan_values": 0,
+    "infinite_values": 0,
+    "zero_values": 9977,
+    "negative_values": 8126593,
+    "duplicate_flux_groups": 0,
+    "duplicate_groups_with_conflicting_labels": 0,
+    "constant_feature_columns": 0,
+    "constant_curves": 0,
+    "curves_with_zero_mad": 0,
+    "curves_with_median_le_zero": 5075,
+    "curves_with_long_flat_run": 0,
+    "curves_with_extreme_up": 4343,
+    "curves_with_extreme_down": 2536
+  }
+}

@@ -1,0 +1,15 @@
+# Phase 3 settings. Dataset paths, sizes and hashes are read from ../config.yaml.
+experiment:
+  work_package: "WP3.1"
+  output_root: "Reports/Phase3/WP3.1"
+quality:              # flags for review only; nothing is removed or changed
+  extreme_robust_z: 5.0
+  long_flat_run: 10   # consecutive identical flux values
+normalization:          # WP3.3. Criteria fixed before the first run on real data.
+  output_root: "Reports/Phase3/WP3.3"
+  seed: 42
+  depths_in_noise: [3, 6, 12]     # dip depth, multiples of point-to-point noise
+  single_widths: [5, 20, 100]     # one dip, width in data points
+  periodic_widths: [5, 20]        # eight evenly spaced dips
+  spike_in_noise: 50              # one upward spike added in the outlier test
+  min_median_retention: 0.90      # required in EVERY scenario to be shortlisted
